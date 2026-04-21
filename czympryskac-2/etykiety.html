@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Porównanie etykiet SOR — CzymPryskać.pl</title>
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .topbar{background:#111;padding:5px 24px;display:flex;justify-content:space-between}
+    .topbar a{font-size:12px;color:#999;text-decoration:none}
+    .topbar-links{display:flex;gap:16px}
+    .cmp-table thead{top:57px}
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-links"><a href="#">Dla rolników</a><a href="#">Dla doradców</a><a href="#">Dla sklepów</a></div>
+  <div class="topbar-links"><a href="#">Kontakt</a></div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo"><img src="Logo.png" alt="CzymPryskać.pl"></a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">Strona główna</a>
+    <a class="nav-link" href="wyniki.html?q=herbicyd&kat=Herbicydy">Herbicydy</a>
+    <a class="nav-link" href="wyniki.html?q=fungicyd&kat=Fungicydy">Fungicydy</a>
+    <a class="nav-link" href="wyniki.html?q=insektycyd&kat=Insektycydy">Insektycydy</a>
+    <a class="nav-link" href="wyniki.html?q=nawoz">Nawozy</a>
+    <a class="nav-link active" href="etykiety.html">Porównaj etykiety</a>
+  </div>
+  <div class="nav-search">
+    <input type="text" placeholder="Szukaj środka...">
+    <button onclick="location.href='wyniki.html?q='+this.previousElementSibling.value">Szukaj</button>
+  </div>
+</nav>
+
+<div class="container page">
+  <div class="breadcrumb">
+    <a href="index.html">Strona główna</a><span class="sep">›</span>
+    <a href="wyniki.html?q=Amistar">Fungicydy · Amistar</a><span class="sep">›</span>
+    <span class="current">Porównanie etykiet</span>
+  </div>
+
+  <h1 style="font-size:22px;font-weight:600;color:var(--gray-900);margin-bottom:4px">Porównanie etykiet — azoksystrobina 250 g/l</h1>
+  <p style="font-size:13px;color:var(--gray-500);margin-bottom:20px">Dane wyłącznie z oficjalnych etykiet MRiRW. Dawkowanie zgodnie z etykietą producenta.</p>
+
+  <div class="summary-row">
+    <div class="summary-card"><div class="sc-label">Najtańszy w grupie</div><div class="sc-value cv-green">198,00 zł</div><div class="sc-sub">Tazer 250 SC · opak. 5 l</div></div>
+    <div class="summary-card"><div class="sc-label">Różnica vs oryginał</div><div class="sc-value cv-red">−101,00 zł</div><div class="sc-sub">ta sama substancja czynna</div></div>
+    <div class="summary-card"><div class="sc-label">Substancja czynna</div><div class="sc-value cv-blue">identyczna</div><div class="sc-sub">azoksystrobina 250 g/l we wszystkich</div></div>
+  </div>
+
+  <div class="warn-bar"><span>⚠</span><span>Dawki podane są jako tekst z etykiety producenta — nie przeliczamy ich samodzielnie. Przed zastosowaniem zawsze przeczytaj etykietę i skonsultuj się z doradcą rolnym. Środki ochrony roślin mogą nabywać wyłącznie osoby z aktualnym zaświadczeniem SOR (od 06.03.2026).</span></div>
+
+  <div class="cmp-outer">
+    <div class="cmp-scroll">
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th style="width:200px"></th>
+          <th><div class="prod-col-head rec-bg"><span class="prod-head-badge phb-rec">★ Polecany · Reklama</span><br><div class="prod-col-name">Amistar 250 SC</div><div class="prod-col-maker">Syngenta Polska</div><div class="prod-col-reg">R-44/2004</div><div class="prod-col-price">299,00 zł</div><div class="prod-col-pak">opak. 5 l · wpolu.pl</div><button class="prod-col-btn" onclick="alert('Przejdź do: wpolu.pl')">Przejdź do sklepu →</button></div></th>
+          <th><div class="prod-col-head"><span class="prod-head-badge phb-gen">Generyik · Najtańszy</span><br><div class="prod-col-name">Tazer 250 SC</div><div class="prod-col-maker">Innvigo Sp. z o.o.</div><div class="prod-col-reg">R-168/2015</div><div class="prod-col-price price-best">198,00 zł</div><div class="prod-col-pak">opak. 5 l · superplony.pl</div><div class="prod-col-save">oszczędzasz 101 zł vs oryginał</div><button class="prod-col-btn" onclick="alert('Przejdź do: superplony.pl')">Przejdź do sklepu →</button></div></th>
+          <th><div class="prod-col-head"><span class="prod-head-badge phb-gen2">Generyik</span><br><div class="prod-col-name">Strobe 250 SC</div><div class="prod-col-maker">ADAMA Polska</div><div class="prod-col-reg">R-112/2018</div><div class="prod-col-price">245,97 zł</div><div class="prod-col-pak">opak. 5 l · superplony.pl</div><div class="prod-col-save">oszczędzasz 53 zł vs oryginał</div><button class="prod-col-btn" onclick="alert('Przejdź do: superplony.pl')">Przejdź do sklepu →</button></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="sec-head"><td colspan="4">Skład i rejestracja</td></tr>
+        <tr><td>Substancja czynna</td><td class="val-eq">azoksystrobina 250 g/l<br><small style="color:var(--gray-400)">strobiluryna · FRAC gr. 11</small></td><td class="val-eq">azoksystrobina 250 g/l<br><small style="color:var(--gray-400)">strobiluryna · FRAC gr. 11</small></td><td class="val-eq">azoksystrobina 250 g/l<br><small style="color:var(--gray-400)">strobiluryna · FRAC gr. 11</small></td></tr>
+        <tr><td>Forma użytkowa</td><td class="val-eq">SC — stężona zawiesina</td><td class="val-eq">SC — stężona zawiesina</td><td class="val-eq">SC — stężona zawiesina</td></tr>
+        <tr><td>Działanie</td><td class="val-eq">wgłębne + systemiczne</td><td class="val-eq">wgłębne + systemiczne</td><td class="val-eq">wgłębne + systemiczne</td></tr>
+        <tr><td>Ważność zezwolenia</td><td class="val-best">2028-06-30</td><td class="val-best">2029-03-15</td><td>2027-09-30</td></tr>
+        <tr class="sec-head"><td colspan="4">Co zwalcza (wg etykiety)</td></tr>
+        <tr><td>Mączniak prawdziwy zbóż</td><td><span class="tag-ok">✓ tak</span></td><td><span class="tag-ok">✓ tak</span></td><td><span class="tag-ok">✓ tak</span></td></tr>
+        <tr><td>Septorioza liści i plew</td><td><span class="tag-ok">✓ tak</span></td><td><span class="tag-ok">✓ tak</span></td><td><span class="tag-ok">✓ tak</span></td></tr>
+        <tr><td>Rdza brunatna pszenicy</td><td><span class="tag-ok">✓ tak</span></td><td><span class="tag-ok">✓ tak</span></td><td><span class="tag-ok">✓ tak</span></td></tr>
+        <tr><td>Fuzarioza kłosów</td><td><span class="tag-ok">✓ tak</span></td><td><span class="tag-ok">✓ tak</span></td><td><span class="tag-ok">✓ tak</span></td></tr>
+        <tr><td>Rizoktonioza ziemniaka</td><td><span class="tag-ok">✓ tak</span></td><td><span class="tag-ok">✓ tak</span></td><td class="val-na">— brak rejestracji</td></tr>
+        <tr><td>Czerń krzyżowych</td><td><span class="tag-ok">✓ tak</span></td><td><span class="tag-part">✓ ograniczone</span></td><td class="val-na">— brak rejestracji</td></tr>
+        <tr class="sec-head"><td colspan="4">Kultury stosowania (wg etykiety)</td></tr>
+        <tr><td>Pszenica ozima / jara</td><td><span class="tag-ok">✓</span></td><td><span class="tag-ok">✓</span></td><td><span class="tag-ok">✓</span></td></tr>
+        <tr><td>Jęczmień</td><td><span class="tag-ok">✓</span></td><td><span class="tag-ok">✓</span></td><td class="val-na">— brak</td></tr>
+        <tr><td>Rzepak ozimy</td><td><span class="tag-ok">✓</span></td><td><span class="tag-ok">✓</span></td><td><span class="tag-ok">✓</span></td></tr>
+        <tr><td>Ziemniak</td><td><span class="tag-ok">✓</span></td><td><span class="tag-ok">✓</span></td><td><span class="tag-ok">✓</span></td></tr>
+        <tr><td>Warzywa</td><td class="val-wide">Szeroki zakres<br><small style="color:var(--gray-400)">cebula, marchew, fasola, kapusta, sałata, pomidor, papryka, seler, por</small></td><td>Ograniczony<br><small style="color:var(--gray-400)">cebula, marchew, kapusta</small></td><td class="val-na">— brak rejestracji warzyw</td></tr>
+        <tr class="sec-head"><td colspan="4">Stosowanie (wg etykiety)</td></tr>
+        <tr><td>Dawka w zbożach</td><td>0,8–1,0 l/ha</td><td>0,8–1,0 l/ha</td><td>0,8–1,0 l/ha</td></tr>
+        <tr><td>Dawka w rzepaku</td><td>1,0–1,2 l/ha</td><td>1,0–1,2 l/ha</td><td>1,0 l/ha</td></tr>
+        <tr><td>Maks. zabiegów / sezon</td><td class="val-eq">1 zboża · 2–3 warzywa</td><td class="val-eq">1 zboża · 2 warzywa</td><td>1 zboża</td></tr>
+        <tr><td>Woda robocza</td><td>200–300 l/ha</td><td class="val-best">150–300 l/ha</td><td>200–300 l/ha</td></tr>
+        <tr class="sec-head"><td colspan="4">Bezpieczeństwo i środowisko</td></tr>
+        <tr><td>Karencja — pszenica</td><td class="val-eq">35 dni</td><td class="val-eq">35 dni</td><td class="val-eq">35 dni</td></tr>
+        <tr><td>Karencja — rzepak</td><td class="val-eq">56 dni</td><td class="val-eq">56 dni</td><td class="val-eq">56 dni</td></tr>
+        <tr><td>Prewencja pszczela</td><td colspan="3" style="text-align:center;color:var(--gray-600)">Nie stosować w trakcie kwitnienia roślin — we wszystkich produktach</td></tr>
+        <tr><td>Klasa toksyczności</td><td class="val-eq">III — szkodliwy</td><td class="val-eq">III — szkodliwy</td><td class="val-eq">III — szkodliwy</td></tr>
+        <tr><td>Odstęp od wód</td><td class="val-eq">20 m</td><td class="val-eq">20 m</td><td class="val-eq">20 m</td></tr>
+        <tr class="sec-head"><td colspan="4">Ceny w sklepach — opakowanie 5 l (brutto VAT 8%)</td></tr>
+        <tr><td>wpolu.pl</td><td><div class="sp-price">299,00 zł</div><span class="sp-diff-exp">+101,00 zł vs najtańszy</span></td><td class="val-na">brak oferty</td><td class="val-na">brak oferty</td></tr>
+        <tr><td>superplony.pl</td><td class="val-na">brak oferty</td><td><div class="sp-price-best">198,00 zł</div><span class="sp-diff-best">najtaniej</span></td><td><div class="sp-price">245,97 zł</div><span class="sp-diff-exp">+47,97 zł</span></td></tr>
+        <tr><td>planter.pl</td><td class="val-na">brak oferty</td><td><div class="sp-price">209,00 zł</div><span class="sp-diff-exp">+11,00 zł</span></td><td class="val-na">brak oferty</td></tr>
+        <tr><td style="font-weight:600;color:var(--gray-900)">Najniższa cena</td>
+          <td><div class="sp-price">299,00 zł</div><small style="color:var(--gray-400)">wpolu.pl</small></td>
+          <td><div class="sp-price-best">198,00 zł</div><small style="color:var(--green-600)">superplony.pl</small></td>
+          <td><div class="sp-price">245,97 zł</div><small style="color:var(--gray-400)">superplony.pl</small></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cmp-footer update-note">Dane z etykiet MRiRW · ceny ze sklepów partnerskich · aktualizacja 17.04.2026 07:14</div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div style="margin-bottom:10px"><img src="Logo.png" alt="CzymPryskać.pl" style="height:26px;opacity:.5"></div>
+  <div class="footer-text">CzymPryskać.pl — niezależna porównywarka środków ochrony roślin</div>
+  <div class="footer-links"><a href="#">Regulamin</a><a href="#">Polityka prywatności</a><a href="#">Kontakt</a><a href="#">Dla sklepów</a></div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

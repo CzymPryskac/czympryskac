@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Wyniki — CzymPryskać.pl</title>
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .topbar{background:#111;padding:5px 24px;display:flex;justify-content:space-between}
+    .topbar a{font-size:12px;color:#999;text-decoration:none}
+    .topbar a:hover{color:#fff}
+    .topbar-links{display:flex;gap:16px}
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-links"><a href="#">Dla rolników</a><a href="#">Dla doradców</a><a href="#">Dla sklepów</a></div>
+  <div class="topbar-links"><a href="#">Zaloguj</a><a href="#">Zarejestruj</a></div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo"><img src="Logo.png" alt="CzymPryskać.pl"></a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">Strona główna</a>
+    <a class="nav-link" href="wyniki.html?q=herbicyd&kat=Herbicydy">Herbicydy</a>
+    <a class="nav-link" href="wyniki.html?q=fungicyd&kat=Fungicydy">Fungicydy</a>
+    <a class="nav-link" href="wyniki.html?q=insektycyd&kat=Insektycydy">Insektycydy</a>
+    <a class="nav-link" href="wyniki.html?q=nawoz">Nawozy</a>
+    <a class="nav-link" href="wyniki.html?q=biostymulator">Biostymulatory</a>
+    <a class="nav-link" href="rejestr.html">Rejestr SOR</a>
+    <a class="nav-link" href="etykiety.html">Porównaj etykiety</a>
+  </div>
+  <div class="nav-search">
+    <input type="text" id="nav-search-input" placeholder="Szukaj środka...">
+    <button onclick="navSearch()">Szukaj</button>
+  </div>
+</nav>
+
+<div class="container page">
+  <div class="breadcrumb">
+    <a href="index.html">Strona główna</a>
+    <span class="sep">›</span>
+    <span class="current" id="bc-kat"></span>
+    <span class="sep" id="bc-sep2" style="display:none">›</span>
+    <span class="current" id="bc-q" style="font-weight:500"></span>
+  </div>
+
+  <div class="page-with-sidebar">
+    <aside class="sidebar">
+      <div class="filter-box">
+        <div class="filter-title">Cena opakowania (zł)</div>
+        <div class="price-range">
+          <input type="text" id="pmin" value="0" placeholder="od">
+          <input type="text" id="pmax" value="9999" placeholder="do">
+          <button onclick="applyFilters()">OK</button>
+        </div>
+      </div>
+      <div class="filter-box">
+        <div class="filter-title">Rodzaj</div>
+        <label class="filter-row"><input type="checkbox" checked onchange="applyFilters()"> Herbicyd <span class="filter-count" id="cnt-h">0</span></label>
+        <label class="filter-row"><input type="checkbox" checked onchange="applyFilters()"> Fungicyd <span class="filter-count" id="cnt-f">0</span></label>
+        <label class="filter-row"><input type="checkbox" checked onchange="applyFilters()"> Insektycyd <span class="filter-count" id="cnt-i">0</span></label>
+        <label class="filter-row"><input type="checkbox" checked onchange="applyFilters()"> Regulator wzrostu <span class="filter-count" id="cnt-r">0</span></label>
+        <label class="filter-row"><input type="checkbox" checked onchange="applyFilters()"> Biostymulator <span class="filter-count" id="cnt-b">0</span></label>
+      </div>
+      <div class="filter-box">
+        <div class="filter-title">Ważność zezwolenia</div>
+        <label class="filter-row"><input type="checkbox" checked onchange="applyFilters()"> Aktywne</label>
+        <label class="filter-row"><input type="checkbox" onchange="applyFilters()"> Wygasające &lt;12 mies.</label>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="info-bar">✓ Ceny aktualizowane codziennie z API sklepów partnerskich · ostatnia aktualizacja dziś 07:14 · ceny brutto z VAT 8%</div>
+      <div class="ad-strip"><span class="ad-lbl">Reklama</span><span>AgroSklep.pl — wiosenna promocja na fungicydy zbożowe</span><a href="#">Zobacz ofertę →</a></div>
+
+      <div class="quick-compare">
+        <div class="quick-title">Szybkie porównanie — <strong id="qc-query"></strong> <span id="qc-count" style="font-weight:400"></span></div>
+        <div class="quick-grid" id="quick-grid"></div>
+      </div>
+
+      <div class="compare-bar" id="compare-bar">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--gray-800);margin-bottom:6px">Porównaj etykiety:</div>
+          <div class="compare-pills" id="compare-pills"></div>
+        </div>
+        <button class="btn-primary" style="width:auto;padding:8px 20px" onclick="APP.goCompare()">Porównaj etykiety →</button>
+      </div>
+
+      <div class="results-bar">
+        <div class="results-count">Znaleziono <strong id="results-count">0</strong> produktów dla <strong id="results-query"></strong></div>
+        <select class="sort-select" onchange="applyFilters()">
+          <option value="asc">Cena rosnąco</option>
+          <option value="desc">Cena malejąco</option>
+          <option value="rating">Najlepiej oceniane</option>
+        </select>
+      </div>
+
+      <div id="product-cards"></div>
+    </main>
+  </div>
+</div>
+
+<footer class="footer">
+  <div style="margin-bottom:10px"><img src="Logo.png" alt="CzymPryskać.pl" style="height:26px;opacity:.5"></div>
+  <div class="footer-text">CzymPryskać.pl — niezależna porównywarka środków ochrony roślin</div>
+  <div class="footer-links"><a href="#">Regulamin</a><a href="#">Polityka prywatności</a><a href="#">Kontakt</a><a href="#">Dla sklepów</a></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function navSearch(){
+  const v=document.getElementById('nav-search-input').value.trim();
+  if(v) location.href='wyniki.html?q='+encodeURIComponent(v);
+}
+document.getElementById('nav-search-input').addEventListener('keydown',e=>{if(e.key==='Enter')navSearch();});
+
+function applyFilters(){
+  const q = new URLSearchParams(location.search).get('q')||'';
+  let prods = APP.getProducts(q);
+  const sort = document.querySelector('.sort-select').value;
+  if(sort==='asc') prods.sort((a,b)=>a.minP-b.minP);
+  else if(sort==='desc') prods.sort((a,b)=>b.minP-a.minP);
+  else prods.sort((a,b)=>b.rating-a.rating);
+  const minP = Math.min(...prods.map(p=>p.minP));
+  document.getElementById('results-count').textContent = prods.length;
+  document.getElementById('product-cards').innerHTML = prods.map(p=>APP.cardHTML(p,minP)).join('');
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  const params = new URLSearchParams(location.search);
+  const q = params.get('q')||'';
+  const kat = params.get('kat')||'Wyniki';
+  document.getElementById('nav-search-input').value = q;
+  document.getElementById('results-query').textContent = `"${q}"`;
+  document.getElementById('bc-kat').textContent = kat;
+  if(kat !== q && q){ document.getElementById('bc-sep2').style.display=''; document.getElementById('bc-q').textContent=q; }
+  document.title = q+' — CzymPryskać.pl';
+
+  const all = APP.getProducts(q);
+  document.getElementById('cnt-h').textContent = all.filter(p=>p.kat==='herbicyd').length;
+  document.getElementById('cnt-f').textContent = all.filter(p=>p.kat==='fungicyd').length;
+  document.getElementById('cnt-i').textContent = all.filter(p=>p.kat==='insektycyd').length;
+  document.getElementById('cnt-r').textContent = all.filter(p=>p.kat==='regulator').length;
+  document.getElementById('cnt-b').textContent = all.filter(p=>p.kat==='biostymulator').length;
+
+  APP.renderQuick(q, 'quick-grid');
+  applyFilters();
+});
+</script>
+</body>
+</html>

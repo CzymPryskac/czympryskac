@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CzymPryskać.pl — porównywarka środków ochrony roślin</title>
+  <meta name="description" content="Niezależna porównywarka cen i etykiet środków ochrony roślin. Znajdź tańszy odpowiednik. Dla rolników i doradców.">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .topbar{background:#111;padding:6px 28px;display:flex;justify-content:space-between;align-items:center}
+    .topbar a{font-size:12px;color:#999;text-decoration:none}
+    .topbar a:hover{color:#fff}
+    .topbar-links{display:flex;gap:20px}
+    .hero-bg{background:linear-gradient(155deg,#0a1e06 0%,#163a0f 50%,#1a4812 100%);padding:60px 0 52px}
+    .hero{text-align:center;max-width:760px;margin:0 auto;padding:0 24px}
+    .hero-eyebrow{font-size:12px;color:#a8d48a;background:rgba(255,255,255,.07);padding:4px 14px;border-radius:20px;display:inline-block;margin-bottom:20px;letter-spacing:.3px;font-weight:500;border:1px solid rgba(255,255,255,.1)}
+    .hero h1{font-family:var(--font-display);font-size:42px;line-height:1.2;color:#fff;margin-bottom:16px;letter-spacing:-.5px}
+    .hero h1 em{font-style:italic;color:#c8d44a}
+    .hero-sub{font-size:17px;color:rgba(255,255,255,.65);line-height:1.7;max-width:540px;margin:0 auto 36px}
+    .search-card{background:rgba(255,255,255,.97);border-radius:var(--radius-2xl);padding:20px;max-width:660px;margin:0 auto 44px;box-shadow:0 8px 40px rgba(0,0,0,.3)}
+    .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:720px;margin:0 auto}
+    .hstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:14px 16px;text-align:center}
+    .hstat-n{font-family:var(--font-display);font-size:26px;color:#c8d44a;line-height:1}
+    .hstat-l{font-size:11px;color:rgba(255,255,255,.55);margin-top:3px}
+    @media(max-width:768px){.hero h1{font-size:28px}.hero-stats{grid-template-columns:repeat(2,1fr)}.topbar{display:none}}
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-links"><a href="#">Dla rolników</a><a href="#">Dla doradców</a><a href="#">Dla sklepów</a></div>
+  <div class="topbar-links"><a href="#">Kontakt</a><a href="#">O projekcie</a></div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo"><img src="Logo.png" alt="CzymPryskać.pl"></a>
+  <div class="nav-links">
+    <a class="nav-link active" href="index.html">Strona główna</a>
+    <a class="nav-link" href="wyniki.html?q=herbicyd&kat=Herbicydy">Herbicydy</a>
+    <a class="nav-link" href="wyniki.html?q=fungicyd&kat=Fungicydy">Fungicydy</a>
+    <a class="nav-link" href="wyniki.html?q=insektycyd&kat=Insektycydy">Insektycydy</a>
+    <a class="nav-link" href="wyniki.html?q=nawoz">Nawozy</a>
+    <a class="nav-link" href="wyniki.html?q=biostymulator">Biostymulatory</a>
+    <a class="nav-link" href="rejestr.html">Rejestr SOR</a>
+    <a class="nav-link" href="etykiety.html">Porównaj etykiety</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-login">Zaloguj</button>
+    <button class="btn-register">Zarejestruj się</button>
+  </div>
+</nav>
+
+<div class="hero-bg">
+  <div class="hero">
+    <div class="hero-eyebrow">Niezależne narzędzie dla polskiego rolnictwa</div>
+    <h1>Porównuj środki ochrony roślin.<br><em>Świadomie. Bez reklam.</em></h1>
+    <p class="hero-sub">Pierwsze polskie narzędzie stworzone przez rolnika dla rolników i doradców. Porównuj ceny, czytaj etykiety, znajdź odpowiedniki — bezpłatnie i niezależnie.</p>
+    <div class="search-card">
+      <div class="search-main">
+        <input type="text" id="hs" placeholder="Wpisz nazwę środka, substancję czynną lub nr rejestracji...">
+        <button onclick="goSearch()">Szukaj</button>
+      </div>
+      <div class="search-tags">
+        <span class="search-tag-label">Popularne:</span>
+        <button class="search-tag" onclick="qs('Roundup')">Roundup</button>
+        <button class="search-tag" onclick="qs('glifosat')">glifosat</button>
+        <button class="search-tag" onclick="qs('Amistar')">Amistar</button>
+        <button class="search-tag" onclick="qs('tebukonazol')">tebukonazol</button>
+        <button class="search-tag" onclick="qs('Karate Zeon')">Karate Zeon</button>
+        <button class="search-tag" onclick="qs('Falcon')">Falcon</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">2 944</div><div class="hstat-l">środki w rejestrze MRiRW</div></div>
+      <div class="hstat"><div class="hstat-n">2 604</div><div class="hstat-l">aktywne zezwolenia</div></div>
+      <div class="hstat"><div class="hstat-n">47+</div><div class="hstat-l">sklepów w bazie</div></div>
+      <div class="hstat"><div class="hstat-n">codziennie</div><div class="hstat-l">aktualizacja cen</div></div>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--gray-50);padding-bottom:1px">
+<div class="container page">
+
+  <section style="margin-bottom:56px">
+    <div class="section-label">Kategorie</div>
+    <h2 class="section-title">Czego szukasz?</h2>
+    <p class="section-sub">Wybierz kategorię lub skorzystaj z wyszukiwarki powyżej.</p>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="location.href='wyniki.html?q=herbicyd&kat=Herbicydy'"><div class="cat-icon">🌱</div><div class="cat-name">Herbicydy</div><div class="cat-count">1 210 produktów</div><span class="cat-arrow">›</span></div>
+      <div class="cat-card" onclick="location.href='wyniki.html?q=fungicyd&kat=Fungicydy'"><div class="cat-icon">🍄</div><div class="cat-name">Fungicydy</div><div class="cat-count">1 061 produktów</div><span class="cat-arrow">›</span></div>
+      <div class="cat-card" onclick="location.href='wyniki.html?q=insektycyd&kat=Insektycydy'"><div class="cat-icon">🐛</div><div class="cat-name">Insektycydy</div><div class="cat-count">294 produkty</div><span class="cat-arrow">›</span></div>
+      <div class="cat-card" onclick="location.href='wyniki.html?q=regulator'"><div class="cat-icon">📐</div><div class="cat-name">Regulatory wzrostu</div><div class="cat-count">186 produktów</div><span class="cat-arrow">›</span></div>
+      <div class="cat-card" onclick="location.href='wyniki.html?q=nawoz dolistny'"><div class="cat-icon">💧</div><div class="cat-name">Nawozy dolistne</div><div class="cat-count">211 produktów</div><span class="cat-arrow">›</span></div>
+      <div class="cat-card" onclick="location.href='wyniki.html?q=nawoz gruntowy'"><div class="cat-icon">🌍</div><div class="cat-name">Nawozy gruntowe</div><div class="cat-count">178 produktów</div><span class="cat-arrow">›</span></div>
+      <div class="cat-card" onclick="location.href='wyniki.html?q=biostymulator'"><div class="cat-icon">⚡</div><div class="cat-name">Biostymulatory</div><div class="cat-count">55 produktów</div><span class="cat-arrow">›</span></div>
+      <div class="cat-card" onclick="location.href='rejestr.html'"><div class="cat-icon">📋</div><div class="cat-name">Rejestr MRiRW</div><div class="cat-count">2 944 pozycji</div><span class="cat-arrow">›</span></div>
+    </div>
+  </section>
+
+  <div class="manifesto">
+    <div class="manifesto-label">Dlaczego CzymPryskać.pl</div>
+    <p class="manifesto-text">Stworzyłem to narzędzie, bo sam jestem częścią tego środowiska i widziałem, że czegoś takiego w Polsce po prostu <em>nie ma</em>. Rolnicy i doradcy od lat porównują ceny środków ochrony roślin ręcznie — dzwoniąc po sklepach, przeglądając katalogi. Tymczasem ta sama substancja czynna może kosztować <em>dwa razy tyle</em> w zależności od producenta i sklepu. CzymPryskać.pl jest i pozostanie <em>niezależne</em> — żaden producent ani dystrybutor nie wpływa na kolejność wyników. To Twoje pieniądze i Twoja decyzja.</p>
+    <div class="manifesto-sign">— Twórca CzymPryskać.pl · rolnik, nie korporacja</div>
+  </div>
+
+  <section style="margin-bottom:56px">
+    <div class="section-label">Funkcje</div>
+    <h2 class="section-title">Co możesz tutaj zrobić</h2>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-num">01 — Ceny</div><div class="feature-title">Porównaj ceny w różnych sklepach</div><div class="feature-desc">Widzisz od razu który sklep jest najtańszy i o ile. Ceny brutto, aktualizowane codziennie z 47+ sklepów.</div></div>
+      <div class="feature-card"><div class="feature-num">02 — Odpowiedniki</div><div class="feature-title">Znajdź tańszy odpowiednik</div><div class="feature-desc">Ta sama substancja czynna, często dwa razy niższa cena. Wszystkie generyiki z bazy MRiRW w jednym miejscu.</div></div>
+      <div class="feature-card"><div class="feature-num">03 — Etykiety</div><div class="feature-title">Porównaj etykiety SOR</div><div class="feature-desc">Wgraj PDF etykiet — system porówna kultury, dawki, karencje, prewencję pszczelą i klasy toksyczności.</div></div>
+    </div>
+  </section>
+</div>
+</div>
+
+<footer class="footer">
+  <div style="margin-bottom:12px"><img src="Logo.png" alt="CzymPryskać.pl" style="height:28px;opacity:.5"></div>
+  <div class="footer-text">CzymPryskać.pl — niezależna porównywarka środków ochrony roślin · Dane z rejestru MRiRW</div>
+  <div class="footer-links"><a href="#">Regulamin</a><a href="#">Polityka prywatności</a><a href="#">Kontakt</a><a href="#">O projekcie</a><a href="#">Dla sklepów</a></div>
+</footer>
+
+<script>
+function goSearch(){const v=document.getElementById('hs').value.trim();if(v)location.href='wyniki.html?q='+encodeURIComponent(v);}
+function qs(q){document.getElementById('hs').value=q;location.href='wyniki.html?q='+encodeURIComponent(q);}
+document.getElementById('hs').addEventListener('keydown',e=>{if(e.key==='Enter')goSearch();});
+</script>
+</body>
+</html>
